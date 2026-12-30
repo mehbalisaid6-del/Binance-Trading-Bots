@@ -4,7 +4,7 @@ import urllib.parse
 from datetime import datetime, timezone
 
 
-BINANCE_API = "https://api.binance.com/api/v3/klines"
+BINANCE_API = "https://data-api.binance.vision/api/v3/klines"
 
 
 def get_market_data(symbol="BTCUSDT", interval="1h", limit=100):
