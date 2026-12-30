@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from engine import analyze_market
 from strategies import run_all_bots
+from risk_manager import analyze_risk
 
 app = FastAPI(title="NEXUS Trading Bot")
 
@@ -41,5 +42,20 @@ def market_analyze(symbol: str = "BTCUSDT", interval: str = "1h"):
 def bots_run(symbol: str = "BTCUSDT"):
     try:
         return run_all_bots(symbol)
+    except Exception as error:
+        raise HTTPException(status_code=502, detail=str(error))
+
+
+@app.get("/risk/analyze")
+def risk_analyze(symbol: str = "BTCUSDT", capital: float = 1000):
+    try:
+        market = analyze_market(symbol, "1h")
+        bots = run_all_bots(symbol)
+
+        return analyze_risk(
+            bots["results"],
+            market["price"],
+            capital
+        )
     except Exception as error:
         raise HTTPException(status_code=502, detail=str(error))
